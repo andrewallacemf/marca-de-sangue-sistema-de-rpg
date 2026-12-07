@@ -1004,12 +1004,14 @@ paginas:
     rota: /manual/jogador/cenarios
     publico: jogador
     tipo: indice
-    estado: mapeada
+    estado: aguardando_aprovacao
     ordem: 70
     objetivo: Apresentar os cenários disponíveis e ajudar jogadores a escolher seu contexto de jogo.
     fontes:
       - cenarios/colapso/README.md
+      - cenarios/colapso/00-visao-geral.md
       - cenarios/mukashi/README.md
+      - cenarios/mukashi/00-visao-geral.md
     depende_de:
       - jogador.regras-basicas
     relacionados:
@@ -1018,6 +1020,9 @@ paginas:
       - narrador.cenarios.indice
     observacoes_internas:
       - Não listar cenários compostos apenas por esqueletos.
+      - Proposta editorial em propostas/2026-08-16-indice-cenarios-jogador.md.
+      - Até as páginas detalhadas existirem, os cards apontam para seções internas e não para rotas vazias.
+      - Página implementada na plataforma para validação final; decisão 129 da plataforma.
 
   - id: narrador.cenarios.indice
     titulo: Cenários para narradores

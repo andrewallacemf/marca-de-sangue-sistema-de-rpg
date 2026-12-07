@@ -72,6 +72,8 @@ Leia estes documentos na ordem:
   escala mista e orientação já aprovados.
 - [Índice de módulos para narradores](propostas/2026-08-16-indice-modulos-narrador.md) — escolha,
   combinação e preparação sem duplicar regras ou catálogos.
+- [Índice de cenários para jogadores](propostas/2026-08-16-indice-cenarios-jogador.md) — compara
+  Mukashi e Colapso sem antecipar segredos, pendências ou regras ainda não curadas.
 
 ## Regra para IAs
 

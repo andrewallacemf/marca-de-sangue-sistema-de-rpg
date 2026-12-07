@@ -62,6 +62,27 @@ pendências de **regra** (que ficam em [PENDENCIAS.md](../PENDENCIAS.md)).
 
 ## 2b. Catálogo / contrato de conteúdo
 
+- [x] **~~Exportar a tabela de experiência no `catalogo.json`~~ — RESOLVIDO em 21/08/2026: NÃO
+      entra.** O André decidiu que a tabela **fica fora do contrato**, porque a própria regra diz
+      que a distribuição "pode e deve ser modificada pelo narrador" e valor exportado como dado é
+      lido como valor fixo. A plataforma passa a mostrar a recomendação na tela de conceder, vinda
+      do **manual dela** (área curada, onde os números já estavam publicados), com guardião cruzando
+      as duas — decisão 144 de lá. O registro do problema original fica abaixo, porque explica por
+      que a tela nasceu sem os tetos.
+      *(proposta de IA, 16/08/2026 — validada)*. A plataforma ganhou a concessão de experiência ao encerrar a sessão
+      (decisão 130 de lá), e esbarrou nisto: as seis categorias de
+      [progressao/01-experiencia-e-evolucao.md](../sistema-base/progressao/01-experiencia-e-evolucao.md)
+      têm valores recomendados — interpretação `3`/personagem, equipe `3`, desafio decisivo `1`,
+      conflito `1`/`2`/`3` por dificuldade, tarefa/missão/arco `2`/`4`/`6`, arco pessoal até `4` —
+      e **o contrato não exporta nenhum deles**. Transcrevê-los no código da plataforma seria a
+      divergência silenciosa que o contrato existe para impedir (decisão 009 de lá), então a tela
+      entrou **sem os tetos**: lista as categorias e o narrador digita o valor.
+      **O que falta decidir aqui:** se a experiência entra no contrato (uma chave `experiencia`
+      com categoria, escopo `mesa`/`personagem` e valor recomendado) ou se fica de fora de
+      propósito — a regra diz que a distribuição "pode e deve ser modificada pelo narrador", o
+      que é um argumento razoável para o número nunca ser dado como fixo. Entrando, a plataforma
+      passa a pré-preencher os campos como sugestão editável, sem transcrever nada.
+
 - [x] **Publicar Equipamentos e Itens no manual oficial da plataforma** (10/08/2026): consumir a
       matriz e as 9 propriedades, 50 linhas de armas, 5 munições, 8 proteções e 37 itens gerais
       oficializados na [decisão de equipamentos e valores](decisoes/2026-08-10-equipamentos-itens-e-valores.md).
@@ -93,6 +114,14 @@ pendências de **regra** (que ficam em [PENDENCIAS.md](../PENDENCIAS.md)).
       (flecha madeira 1d6 × ferro 1d10, bala 1d12, pedras 1d4−1, dardo 1d4) e preenche o
       campo Dano no formato que o painel de dano da batalha interpreta ("Flecha ponta de
       ferro 1d10"); botão "Adicionar à mochila" sugere a munição como item do inventário.
+
+- [ ] **Exportar a regra de MÃOS das armas no `catalogo.json`** (auditoria da plataforma,
+      23/08/2026, achado REG-4): o autopreenchimento da plataforma decide UMA×DUAS mãos por
+      `distancia && nome !== "Funda"` — a exceção da Funda está TRANSCRITA À MÃO no código
+      (`autopreencher.ts`), porque o contrato não exporta o dado. Uma segunda arma à distância
+      de uma mão entraria errada em silêncio. Pedido: uma chave `maos` (ou equivalente) por
+      arma no contrato, derivada das listas; a plataforma remove o hardcode no mesmo ciclo
+      ([plano da auditoria](../../plataforma-rpg-marca-de-sangue/docs/planos/2026-08-23-correcoes-da-auditoria.md), REG-4).
 
 ## 3. Marcadores de combate (jogador)
 
@@ -429,6 +458,25 @@ pendências de **regra** (que ficam em [PENDENCIAS.md](../PENDENCIAS.md)).
   numa entrega autorizada.
 
 ---
+
+## 9. Histórico do personagem — perguntas da auditoria (23/08/2026)
+
+Duas decisões de desenho levantadas pela auditoria da plataforma
+([plano](../../plataforma-rpg-marca-de-sangue/docs/planos/2026-08-23-correcoes-da-auditoria.md), REG-5 e REG-6) —
+são do produto, não de regra, mas mexem no que o histórico PROMETE ("todo salto de
+experiência deixa rastro", decisões 131/149 da plataforma):
+
+- [ ] **REG-5 — o evento de correção de experiência não grava QUEM corrigiu.** Desde o adendo
+      da decisão 131, o narrador também corrige o total da ficha do jogador — mas
+      `EXPERIENCIA_CORRIGIDA` é o único fato sem `autorId`, então o histórico não distingue
+      "o dono consertou" de "o narrador mexeu". Decidir: gravar `autorId` (campo anulável,
+      dados antigos intactos) e atualizar o docstring que ainda diz "o dono conserta".
+- [ ] **REG-6 — importar `.mds.json` substitui a experiência SEM fato no histórico.** O import
+      com "substituir" troca o total e as coleções inteiras sem `EXPERIENCIA_CORRIGIDA` nem
+      `CARACTERISTICA_COMPRADA` — a soma do histórico deixa de bater com a ficha. Pode ser
+      intencional (restaurar de arquivo é restaurar), mas aí o histórico deveria registrar ao
+      menos "a ficha foi substituída por um arquivo (de X para Y de experiência)". Decidir o
+      desenho antes de qualquer código.
 
 ## Origem
 
